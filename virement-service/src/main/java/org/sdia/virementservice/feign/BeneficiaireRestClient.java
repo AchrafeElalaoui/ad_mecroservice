@@ -6,11 +6,12 @@ import org.springframework.hateoas.PagedModel;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "beneficiaire-service")
+@FeignClient(name="beneficiaire-server")
 public interface BeneficiaireRestClient {
-    @GetMapping("/beneficiaire/{id}")
+
+    @GetMapping("/beneficiaires/{id}")
     Beneficiaire getBeneficiaireById(@PathVariable("id") Long id);
 
-    @GetMapping("/beneficiaire")
-    PagedModel<Beneficiaire> getBeneficiaire();
+    @GetMapping("/beneficiaires")
+    PagedModel<Beneficiaire> getBeneficiaires();
 }

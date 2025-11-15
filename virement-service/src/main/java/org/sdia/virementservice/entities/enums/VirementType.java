@@ -1,4 +1,4 @@
-package org.sdia.virementservice.entities;
+package org.sdia.virementservice.entities.enums;
 
 public enum VirementType {
     Normal, Instantane

@@ -1,4 +1,4 @@
-package org.sdia.beneficiaireserver.entities;
+package org.sdia.virementservice.entities.enums;
 
 public enum BeneficiaireType {
     Physique , Morale
