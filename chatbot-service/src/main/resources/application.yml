@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: chatbot-service
+  ai:
+    openai:
+      enabled: ${SPRING_AI_OPENAI_ENABLED:false}
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: gpt-4o-mini
+      embedding:
+        options:
+          model: text-embedding-3-small
+    ollama:
+      enabled: ${SPRING_AI_OLLAMA_ENABLED:false}
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: llama3.1
+      embedding:
+        options:
+          model: llama3.1
+    vertex:
+      ai:
+        gemini:
+          enabled: ${SPRING_AI_VERTEX_AI_GEMINI_ENABLED:true}
+          project-id: ${VERTEX_PROJECT_ID:}
+          location: ${VERTEX_LOCATION:us-central1}
+          credentials-uri: ${VERTEX_CREDENTIALS_URI:}
+          chat:
+            options:
+              model: gemini-1.5-flash
+        embedding:
+          project-id: ${VERTEX_PROJECT_ID:}
+          location: ${VERTEX_LOCATION:us-central1}
+          credentials-uri: ${VERTEX_CREDENTIALS_URI:}
+          text:
+            enabled: ${SPRING_AI_VERTEX_AI_EMBEDDING_ENABLED:true}
+            options:
+              model: text-embedding-004
+
+chatbot:
+  embedding-provider: ${CHATBOT_EMBEDDING_PROVIDER:gemini}
+  chat-provider: ${CHATBOT_CHAT_PROVIDER:gemini}
+  prompt-template: |
+    Vous êtes un conseiller virtuel de la banque et vous répondez uniquement à partir du contexte fourni.
+    CONTEXTE:
+    {context}
+
+    QUESTION:
+    {question}
+
+    Répondez en français de manière concise. Si l'information n'existe pas dans le contexte, indiquez-le clairement.
+  search:
+    default-top-k: 5
+    default-similarity-threshold: 0.55
+  text-splitter:
+    max-tokens: 400
+    overlap-tokens: 60
+
+server:
+  port: 8085
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: info,health

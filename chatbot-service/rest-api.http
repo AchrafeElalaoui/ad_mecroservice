@@ -1,0 +1,12 @@
+### Ingestion d'un PDF dans le chatbot via IntelliJ HTTP client
+POST http://localhost:8085/api/chatbot/documents
+Accept: application/json
+Content-Type: multipart/form-data; boundary=Boundary123
+
+--Boundary123
+Content-Disposition: form-data; name="file"; filename="data.pdf"
+Content-Type: application/pdf
+
+< ./data.pdf
+--Boundary123--
+
